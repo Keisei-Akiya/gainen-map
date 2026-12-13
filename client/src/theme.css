@@ -1,0 +1,88 @@
+@import "tailwindcss";
+@import "tailwindcss-safe-area";
+
+@theme {
+  --text-xs: 12px;
+  --text-xs--line-height: 16px;
+  --text-sm: 14px;
+  --text-sm--line-height: 20px;
+  --text-base: 16px;
+  --text-base--line-height: 24px;
+  --text-lg: 18px;
+  --text-lg--line-height: 28px;
+  --text-xl: 20px;
+  --text-xl--line-height: 28px;
+  --text-2xl: 24px;
+  --text-2xl--line-height: 32px;
+  --text-3xl: 30px;
+  --text-3xl--line-height: 36px;
+}
+
+:root {
+  color-scheme: light dark;
+  --bg: #f6f7fb;
+  --surface: #ffffff;
+  --surface2: #eceef5;
+  --text: #17233b;
+  --dim: #5d6a84;
+  --border: #d9deea;
+  --accent: #ff5a3c;
+  --on-accent: #ffffff;
+  --ink: #17233b;
+  --dot: #c3cbdf;
+  --edge: #8a97b5;
+  --radius: 16px;
+  --space-surface: var(--surface);
+  --space-surface-alt: var(--surface2);
+  --space-muted: var(--dim);
+  --space-border: var(--border);
+  --space-accent: var(--accent);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #101623;
+    --surface: #1b2438;
+    --surface2: #242f49;
+    --text: #eef1f9;
+    --dim: #9aa7c2;
+    --border: #33405e;
+    --accent: #ff6b4d;
+    --on-accent: #ffffff;
+    --ink: #eef1f9;
+    --dot: #2c3852;
+    --edge: #7183a8;
+  }
+}
+
+@layer base {
+  html, body {
+    font-family: "Hiragino Maru Gothic ProN", "Hiragino Sans", "Noto Sans JP",
+      system-ui, sans-serif;
+    overscroll-behavior: none;
+  }
+  button, [role="button"], select, summary,
+  input:not([type="checkbox"], [type="radio"]) {
+    min-height: 2.25rem;
+  }
+  input, textarea, select {
+    font-size: 16px; /* stops iOS Safari auto-zoom on focus */
+  }
+}
+
+.dot-grid {
+  background-color: var(--bg);
+  background-image: radial-gradient(circle, var(--dot) 1.4px, transparent 1.5px);
+  background-size: 26px 26px;
+}
+
+@keyframes sheet-up {
+  from { transform: translateY(24px); opacity: 0.4; }
+  to { transform: translateY(0); opacity: 1; }
+}
+.sheet-up {
+  animation: sheet-up 180ms ease-out;
+}
+@media (prefers-reduced-motion: reduce) {
+  .sheet-up { animation: none; }
+}

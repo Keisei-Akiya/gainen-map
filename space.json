@@ -1,0 +1,8 @@
+{
+  "description": "iPhoneで手軽に概念と関係をつないで作る概念マップ（簡易オントロジー）エディタ。",
+  "entry": "client/dist/index.html",
+  "name": "概念マップ",
+  "platformVersion": 33,
+  "runtime": "typescript",
+  "slug": "gai-nian-matupu"
+}
