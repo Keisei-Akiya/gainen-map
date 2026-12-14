@@ -47,13 +47,18 @@ export interface RelationPreset {
 }
 
 export const RELATION_PRESETS: RelationPreset[] = [
+  // 分類
   { label: "の一種である", dir: "newToParent" },
-  { label: "に属する", dir: "newToParent" },
+  { label: "の例である", dir: "newToParent" },
+  // 部分（一方向に統一）
   { label: "の一部である", dir: "newToParent" },
-  { label: "を持つ", dir: "parentToNew" },
-  { label: "を含む", dir: "parentToNew" },
+  // 属性・役割：選択中の概念が、新しい概念という性質／役割を持つ
+  { label: "という性質を持つ", dir: "parentToNew" },
+  { label: "という役割を持つ", dir: "parentToNew" },
+  // 因果・機能
   { label: "を引き起こす", dir: "parentToNew" },
   { label: "に使われる", dir: "newToParent" },
+  // その他
   { label: "に関係する", dir: "parentToNew" },
 ];
 

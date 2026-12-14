@@ -12,6 +12,7 @@ import { OneScreen } from "@hatch/space-sdk/client";
 import {
 ArrowLeftRight,
 Check,
+ChevronDown,
 Copy,
 Download,
 Layers,
@@ -763,19 +764,30 @@ function Editor({
       <header className="flex items-center gap-2 bg-[var(--bg)] px-3 pb-2 pt-safe-offset-2">
         <button
           type="button"
-          onClick={() => setSheet({ kind: "rename" })}
-          aria-label={`マップ名「${title}」を変更`}
-          className="min-w-0 flex-1 text-left"
+          onClick={() => setSheet({ kind: "maps" })}
+          aria-label={`マップ一覧を開く（現在：${title}）`}
+          className="flex min-w-0 flex-1 items-center gap-1 rounded-2xl px-2 py-1 text-left active:bg-[var(--surface2)]"
         >
-          <span className="block truncate text-lg font-bold leading-tight">{title}</span>
-          <span className="block text-xs text-[var(--dim)]">
-            概念 {nodes.length} ・ 関係 {edges.length} ・{" "}
-            {saveState === "saving"
-              ? "保存中…"
-              : saveState === "error"
-                ? "保存に失敗しました"
-                : "保存済み"}
+          <span className="min-w-0">
+            <span className="block truncate text-lg font-bold leading-tight">{title}</span>
+            <span className="block text-xs text-[var(--dim)]">
+              概念 {nodes.length} ・ 関係 {edges.length} ・{" "}
+              {saveState === "saving"
+                ? "保存中…"
+                : saveState === "error"
+                  ? "保存に失敗しました"
+                  : "保存済み"}
+            </span>
           </span>
+          <ChevronDown size={20} aria-hidden="true" className="shrink-0 text-[var(--dim)]" />
+        </button>
+        <button
+          type="button"
+          aria-label="マップ名を変更"
+          onClick={() => setSheet({ kind: "rename" })}
+          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[var(--surface)] shadow-sm"
+        >
+          <Pencil size={18} aria-hidden="true" />
         </button>
         <button
           type="button"
@@ -1263,7 +1275,7 @@ function Editor({
         </Sheet>
       )}
       {sheet?.kind === "maps" && (
-        <Sheet title="マップ" onClose={() => setSheet(null)}>
+        <Sheet title="マップ一覧" onClose={() => setSheet(null)}>
           <MapsView
             maps={maps}
             currentId={mapId}
@@ -1958,7 +1970,41 @@ function MapsView({
 
   return (
     <div className="flex flex-col gap-5">
-      <ul className="flex flex-col">
+      <form
+        onSubmit={(e) => {
+          e.preventDefault();
+          void run(() =>
+            onCreate(newTitle.trim() || "新しい概念マップ", { nodes: [], edges: [] }),
+          );
+        }}
+        className="flex flex-col gap-3 rounded-3xl bg-[var(--surface2)] p-4"
+      >
+        <label htmlFor="new-map-title" className="text-base font-bold">
+          新しいマップの名前
+        </label>
+        <input
+          id="new-map-title"
+          value={newTitle}
+          onChange={(e) => setNewTitle(e.target.value)}
+          placeholder="例：仕事の用語集（空でも作れます）"
+          maxLength={80}
+          className={inputClass}
+        />
+        <button
+          type="submit"
+          disabled={busy}
+          className="flex w-full items-center justify-center gap-2 rounded-full bg-[var(--accent)] py-4 text-lg font-bold text-white shadow disabled:opacity-50"
+        >
+          <Plus size={22} aria-hidden="true" />
+          新しいマップを作る
+        </button>
+      </form>
+
+      <div>
+        <h3 className="mb-1 text-sm font-bold text-[var(--dim)]">
+          保存済みのマップ（{maps.length}）
+        </h3>
+        <ul className="flex flex-col">
         {maps.map((map) => (
           <li key={map.id} className="flex items-center gap-1">
             <button
@@ -2008,33 +2054,8 @@ function MapsView({
             )}
           </li>
         ))}
-      </ul>
-
-      <form
-        onSubmit={(e) => {
-          e.preventDefault();
-          void run(() =>
-            onCreate(newTitle.trim() || "新しい概念マップ", { nodes: [], edges: [] }),
-          );
-        }}
-        className="flex gap-2"
-      >
-        <input
-          aria-label="新しいマップの名前"
-          value={newTitle}
-          onChange={(e) => setNewTitle(e.target.value)}
-          placeholder="新しいマップの名前"
-          maxLength={80}
-          className={`${inputClass} flex-1`}
-        />
-        <button
-          type="submit"
-          disabled={busy}
-          className="shrink-0 rounded-full bg-[var(--ink)] px-5 font-bold text-[var(--bg)] disabled:opacity-50"
-        >
-          作る
-        </button>
-      </form>
+        </ul>
+      </div>
 
       <div>
         <label htmlFor="import-json" className="mb-1.5 block text-sm font-bold">
